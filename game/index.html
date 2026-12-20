@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aurora Ring Flight</title>
+<meta name="description" content="Thread eight aurora rings over a dawn valley, then land on the strip before the fuel runs dry. A free offline browser flight game.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: radial-gradient(120% 120% at 50% 0%, #1c2a5e 0%, #0b1030 55%, #05081a 100%);
+    font-family: "Segoe UI", "Noto Sans", system-ui, sans-serif;
+    color: #e6f3fb;
+  }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 100vh; }
+  #game {
+    display: block; border-radius: 14px;
+    box-shadow: 0 24px 70px rgba(0,0,0,.55), 0 0 0 1px rgba(55,224,255,.35), 0 0 44px rgba(34,230,255,.14);
+    cursor: crosshair; touch-action: none;
+  }
+  #bar {
+    width: min(1280px, 96vw);
+    display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: center; justify-content: space-between;
+    font-size: 13.5px; color: #b9d6ea;
+  }
+  #bar b { color: #ffd76b; font-weight: 650; }
+  #bar .keys span {
+    display: inline-block; padding: 1px 7px; margin: 0 1px; border-radius: 5px;
+    background: rgba(55,224,255,.1); border: 1px solid rgba(55,224,255,.35); color: #eafcff; font-size: 12.5px;
+  }
+  #mute-note { opacity: 0; transition: opacity .4s; color: #ffd76b; }
+</style>
+</head>
+<body>
+<canvas id="game" width="1280" height="800" aria-label="Aurora Ring Flight game canvas"></canvas>
+<div id="bar">
+  <div><b>Aurora Ring Flight</b> — thread 8 rings, then land on the strip.</div>
+  <div class="keys">
+    <span>W</span><span>S</span> pitch · <span>A</span><span>D</span> bank ·
+    <span>Shift</span>/<span>Ctrl</span> throttle · <span>Space</span> boost ·
+    mouse steers, wheel = throttle · <span>P</span> pause · <span>R</span> restart · <span>M</span> mute
+  </div>
+  <div id="mute-note" aria-live="polite"></div>
+</div>
+<script src="src/logic.js"></script>
+<script src="src/scene.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
